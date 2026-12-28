@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GUI Calculator</title>
+</head>
+<body>
+
+    <h1>GUI Calculator</h1>
+
+    <label>Enter First Number:</label>
+    <input type="number" id="a">
+    <br><br>
+
+    <label>Enter Second Number:</label>
+    <input type="number" id="b">
+    <br><br>
+
+    <h3>Select Operation:</h3>
+
+    <input type="radio" name="operation" value="add">
+    Addition (+)
+    <br>
+
+    <input type="radio" name="operation" value="sub">
+    Subtraction (-)
+    <br>
+
+    <input type="radio" name="operation" value="mul">
+    Multiplication (*)
+    <br>
+
+    <input type="radio" name="operation" value="div">
+    Division (/)
+    <br><br>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <h3 id="result">Result will appear here</h3>
+
+    <script>
+        function calculate() {
+
+            let a = parseFloat(document.getElementById("a").value);
+            let b = parseFloat(document.getElementById("b").value);
+
+            let selected = document.querySelector(
+                'input[name="operation"]:checked'
+            );
+
+            if (isNaN(a) || isNaN(b)) {
+                document.getElementById("result").innerHTML =
+                    "Please enter both numbers.";
+                return;
+            }
+
+            if (!selected) {
+                document.getElementById("result").innerHTML =
+                    "Please select an operation.";
+                return;
+            }
+
+            let answer;
+
+            switch(selected.value) {
+
+                case "add":
+                    answer = a + b;
+                    break;
+
+                case "sub":
+                    answer = a - b;
+                    break;
+
+                case "mul":
+                    answer = a * b;
+                    break;
+
+                case "div":
+                    answer = b === 0 ?
+                        "Cannot divide by zero" : a / b;
+                    break;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Result: " + answer;
+        }
+    </script>
+
+</body>
+</html>
