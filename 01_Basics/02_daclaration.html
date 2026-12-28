@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Variable Declarations</title>
+</head>
+<body>
+    <h1>JavaScript Variable Declarations</h1>
+
+    <button onclick="showDeclarations()">Show Declarations</button>
+
+    <div id="result"></div>
+
+    <script>
+        function showDeclarations() {
+
+            var a = 10;
+            let b = 20;
+            const c = 30;
+
+            let output = "";
+
+            output += "<h3>1. var</h3>";
+            output += "Value of a = " + a;
+
+            output += "<h3>2. let</h3>";
+            output += "Value of b = " + b;
+
+            output += "<h3>3. const</h3>";
+            output += "Value of c = " + c;
+
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+</body>
+</html>
