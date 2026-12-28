@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Data Types</title>
+</head>
+<body>
+    <h1>JavaScript - 10 Data Types</h1>
+    <button onclick="showTypes()">Display Data Types</button>
+    <div id="result"></div>
+
+    <script>
+        function showTypes() {
+            let a = "Hello";
+            let b = 100;
+            let c = true;
+            let d;
+            let e = null;
+            let f = 123456789n;
+            let g = Symbol("id");
+            let h = {name: "John", age: 20};
+            let i = [10, 20, 30];
+            let j = function() {
+                return "Hello Function";
+            };
+
+            let types = [
+                ["String", a],
+                ["Number", b],
+                ["Boolean", c],
+                ["Undefined", d],
+                ["Null", e],
+                ["BigInt", f],
+                ["Symbol", g],
+                ["Object", h],
+                ["Array", i],
+                ["Function", j]
+            ];
+
+            let output = "<table border='1' cellpadding='10'>";
+            output += "<tr><th>Data Type</th><th>Value</th></tr>";
+
+            for (let item of types) {
+                output += "<tr><td>" + item[0] +
+                          "</td><td>" + String(item[1]) + "</td></tr>";
+            }
+
+            output += "</table>";
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+</body>
+</html>
